@@ -91,7 +91,7 @@ nav .home img{width:32px;height:32px}
 .beast h3{font-size:32px}
 .beast .n{color:var(--soft);font-weight:700}
 
-/* depth 6: the Stacks */
+/* depth 6: the Drowned Depths */
 #stacks{min-height:min(100svh,980px);display:grid;align-items:end}
 #stacks .scene{background-image:url(img/drowned.webp)}
 #stacks::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#030308,transparent 24%,transparent 40%,#020a0de8 82%,#05060c)}
@@ -166,7 +166,9 @@ body.carry #night{display:block}
  .blade,.blade img{height:min(400px,50vh)}
 }
 @media(max-width:640px){
- nav{gap:16px}
+ nav{gap:12px}
+ nav .home{white-space:nowrap;gap:6px;font-size:20px}
+ #depth{white-space:normal;text-align:right;text-wrap:balance;font-size:13px;line-height:1.2}
  #top{align-items:stretch}
  #top .scene{background-position:31% 50%}
  .title{width:100%;align-content:space-between;padding-block:70px 26px;gap:12px}
@@ -218,13 +220,13 @@ body.carry #night{display:block}
 </header>
 
 <main>
-<section id="kin" data-depth="Depth 1">
+<section id="kin" data-depth="Guttered Cellars, Level 1">
  <div class="wrap head"><h2>Every kin carries a light of its own</h2><p class="lead">Six kin, six callings, six starting weapons. A Mothkin Stalker kills most sleepers in one stab. A Stonebred Warden just walks in the front door.</p></div>
  <div class="kins" id="kins"></div>
  <div class="wrap kinfo" aria-live="polite"><p class="lead" id="kblurb"></p><p id="ktrait"></p></div>
 </section>
 
-<section id="dark" data-depth="Depth 4">
+<section id="dark" data-depth="Waxen Galleries, Level 1">
  <div class="wrap">
   <div class="head"><h2>They glow. That is the only warning.</h2><p class="lead">31 monsters, each with a trick and a light you learn to recognize. Move your lantern over them. In the dungeon they get to move too.</p></div>
   <canvas id="pen" tabindex="0" role="img" aria-label="All of the dungeon's monsters standing in the dark. Left and right arrows move the lantern."></canvas>
@@ -232,10 +234,10 @@ body.carry #night{display:block}
  </div>
 </section>
 
-<section id="stacks" class="fade" data-depth="Depth 6">
+<section id="stacks" class="fade" data-depth="Drowned Depths, Level 1">
  <div class="scene" data-scene="drowned"></div>
  <div class="wrap">
-  <div class="head"><h2>The Drowned Stacks</h2><p class="lead">A second stair leads off the main path, down into three flooded floors. What waits there is worse than what waits below. There is a relic at the bottom, if you get that far.</p></div>
+  <div class="head"><h2>The Drowned Depths</h2><p class="lead">A second stair leads off the main path, down into three flooded floors. What waits there is worse than what waits below. There is a relic at the bottom, if you get that far.</p></div>
   <div class="four">
    <div><h3>New every run</h3><p>Twelve floors, built fresh each time. Some are flooded, some are caves, and some have not seen a torch in years.</p></div>
    <div><h3>Be quiet</h3><p>Monsters notice noise and light. Sneak up on a sleeper and you get the first hit. It may be the only one.</p></div>
@@ -245,7 +247,7 @@ body.carry #night{display:block}
  </div>
 </section>
 
-<section id="loot" data-depth="Depth 8">
+<section id="loot" data-depth="Rusted Halls, Level 2">
  <div class="wrap forge">
   <div class="blade"><img id="rimg" src="img/w_emberbrand.webp" alt=""></div>
   <div>
@@ -256,7 +258,7 @@ body.carry #night{display:block}
  </div>
 </section>
 
-<section id="marks" data-depth="Depth 10">
+<section id="marks" data-depth="Smothered Vault, Level 1">
  <div class="wrap">
   <div class="head"><h2>The dungeon marks you. Choose.</h2><p class="lead">Three times a run you are offered a gift with the price written on it. Go on, take one.</p></div>
   <div class="cards" id="cards"></div>
@@ -266,12 +268,12 @@ body.carry #night{display:block}
  </div>
 </section>
 
-<section id="real" data-depth="Depth 11">
+<section id="real" data-depth="Smothered Vault, Level 2">
  <div class="wrap">
   <h2>From the real thing</h2>
   <div class="shots" id="shots" tabindex="0" aria-label="Screenshots">
    <figure><img loading="lazy" src="img/shot_aim.webp" alt="A hero surrounded by four monsters in a torchlit room, aiming a spell at a bell warden"><figcaption>Aiming Cinderbolt. Hover anything to see its numbers and what it is about to do.</figcaption></figure>
-   <figure><img loading="lazy" src="img/shot_deep.webp" alt="A hero on five health on depth 8 with three monsters close"><figcaption>Depth 8, five health left, and the torches go out in 145 turns. This is fine.</figcaption></figure>
+   <figure><img loading="lazy" src="img/shot_deep.webp" alt="A hero on five health in the Rusted Halls with three monsters close"><figcaption>The Rusted Halls, Level 2. Five health left, and the torches go out in 145 turns. This is fine.</figcaption></figure>
    <figure><img loading="lazy" src="img/shot_compare.webp" alt="Two relic weapons compared side by side"><figcaption>Hold Shift to compare a find with what you have on.</figcaption></figure>
    <figure><img loading="lazy" src="img/shot_altar.webp" alt="The altar of the Anvil, with its likes, dislikes and powers"><figcaption>The Anvil's altar. Every like and dislike is on the stone before you swear.</figcaption></figure>
   </div>
@@ -284,12 +286,12 @@ body.carry #night{display:block}
  </div>
 </section>
 
-<section id="ember" class="fade" data-depth="Depth 12">
+<section id="ember" class="fade" data-depth="Smothered Vault, Level 3">
  <div class="scene" data-scene="ember"></div>
  <div class="wrap head"><h2>The Last Ember</h2><p class="lead">You made it to the bottom. That was the easy half. Taking it wakes the whole floor, and you still have to carry it back out.</p><button class="btn torch" id="take">Take the Ember</button></div>
 </section>
 
-<section id="get" data-depth="Depth 12">
+<section id="get" data-depth="Smothered Vault, Level 3">
  <div class="wrap">
   <h2>Go down for real</h2>
   <div class="get">
