@@ -140,8 +140,9 @@ const TRAITS = { // from docs/design/kin.md
   stone: 'Glows from quartz veins that pulse when hit. One more armor, and eyes that reach a tile farther into the dark.',
   moth: 'Lit by the dust on its wings. Steps faster than anyone, and takes more from every flame it meets.',
   ash: 'Lit by the cracks in its skin, which flare with every spell. Cannot be set on fire. Can do it to others.',
-  gloam: 'Two violet points in a hood, and nearly nothing else. Stealth comes with the kin.',
+  gloam: 'Two violet points in a hood, and nearly nothing else. Monsters have to come close to notice it.',
   wick: 'The flame is its head. It lights the room for the monsters too, and every 800 turns it loses a little health for good.',
+  moon: 'Cold teal light and a hunting bow. A black wolf walks beside you, and if it falls it comes back on the next floor.',
 };
 $('kins').innerHTML = GAME.kin.map(k => `<button type="button" data-k="${k.k}" style="--c:${rgb(k.c)}" aria-pressed="false" aria-label="${k.name}"><img src="img/kin_${k.k}.webp" alt=""><span>${k.name}</span></button>`).join('');
 function showKin(key) {
@@ -281,22 +282,22 @@ function roll(first) {
 $('roll').addEventListener('click', () => roll());
 roll(true);
 
-/* ---------------------------------------------------------------- marks: three offers, as at levels 4, 8 and 12 */
+/* ---------------------------------------------------------------- marks: four offers, as at levels 3, 6, 9 and 12 */
 let taken = [];
 function offer() {
-  const left = GAME.marks.filter(m => !taken.includes(m) && !(m.k === 'scar' && taken.length)), three = [];
+  const left = GAME.marks.filter(m => !taken.includes(m) && m.k !== 'zealot' && !(/^(scar|scav)$/.test(m.k) && taken.length)), three = [];
   while (three.length < 3) three.push(left.splice(Math.floor(Math.random() * left.length), 1)[0]);
   $('cards').innerHTML = three.map(m => `<button type="button" class="stone" data-k="${m.k}"><img src="img/m_${m.k}.webp" alt=""><h3>${m.name}</h3><p class="g">${m.gift}</p><p class="c">${m.price}</p></button>`).join('');
 }
 $('cards').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
-  if (taken.length === 3) taken = [];
+  if (taken.length === 4) taken = [];
   taken.push(GAME.marks.find(m => m.k === b.dataset.k));
-  const done = taken.length === 3;
+  const done = taken.length === 4;
   const names = document.createElement('b');
   names.textContent = taken.map(m => m.name).join(', ');
-  $('took').replaceChildren('You carry ', names, done ? '. That is all three. Whatever you have become, it goes down the stairs now.' : `. The next offer comes at level ${taken.length === 1 ? 8 : 12}.`);
+  $('took').replaceChildren('You carry ', names, done ? '. That is all four. Whatever you have become, it goes down the stairs now.' : `. The next offer comes at level ${3 + 3 * taken.length}.`);
   offer();
   $('cards').children[0].focus({ preventScroll: true });
 });
