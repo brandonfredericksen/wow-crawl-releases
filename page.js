@@ -157,7 +157,7 @@ showKin('wick');
 /* ---------------------------------------------------------------- monsters in the dark */
 {
   const cv = $('pen'), c = cv.getContext('2d'), sheet = new Image(), rock = new Image(), M = GAME.mons.filter(m => m.k !== 'mini' && m.k !== 'mimic');
-  const order = ['Shallows', 'Galleries', 'Sunken halls', 'The Deep'];
+  const order = ['Shallows', 'Galleries', 'Sunken halls', 'Orchard', 'The Deep'];
   M.push(...GAME.mons.filter(m => m.k === 'mimic' || m.k === 'mini'));
   const rank = m => (m.unique ? 4 : Math.max(0, order.indexOf(m.band)));
   M.sort((a, b) => rank(a) - rank(b) || a.hp - b.hp);
