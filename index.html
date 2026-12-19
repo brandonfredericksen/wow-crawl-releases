@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>wow-crawl</title>
-<meta name="description" content="A turn-based roguelike lit by torches. Fifteen floors down, one life, and the way back up is worse.">
+<meta name="description" content="A turn-based roguelike lit by torches. Eighteen floors down, one life, and the way back up is worse.">
 <meta name="theme-color" content="#0a0d1c">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="image" href="img/gate.webp">
@@ -135,6 +135,7 @@ nav .home img{width:32px;height:32px}
 .turn{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 48px;margin-top:44px}
 .three h3{margin-bottom:8px}
+@media(min-width:901px){.modes{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 36px}}
 
 /* depth 12 */
 #ember{min-height:min(110svh,1100px);display:grid;align-items:start}
@@ -228,7 +229,7 @@ body.carry #night{display:block}
 
 <section id="dark" data-depth="Waxen Galleries, Level 1">
  <div class="wrap">
-  <div class="head"><h2>They glow. That is the only warning.</h2><p class="lead">36 monsters, each with a trick and a light you learn to recognize. Move your lantern over them. In the dungeon they get to move too.</p></div>
+  <div class="head"><h2>They glow. That is the only warning.</h2><p class="lead">41 monsters, each with a trick and a light you learn to recognize. Move your lantern over them. In the dungeon they get to move too. Now and then one stands guard over something good and waits for you to start it.</p></div>
   <canvas id="pen" tabindex="0" role="img" aria-label="All of the dungeon's monsters standing in the dark. Left and right arrows move the lantern."></canvas>
   <div class="beast"><button class="key" id="mprev" aria-label="Previous monster">&larr;</button><div aria-live="polite"><h3 id="mname"></h3><p id="mblurb"></p><p class="n" id="mstat"></p></div><button class="key" id="mnext" aria-label="Next monster">&rarr;</button></div>
  </div>
@@ -239,7 +240,7 @@ body.carry #night{display:block}
  <div class="wrap">
   <div class="head"><h2>The Drowned Depths</h2><p class="lead">A second stair leads off the main path, down into three flooded floors. What waits there is worse than what waits below. There is a relic at the bottom, if you get that far.</p></div>
   <div class="four">
-   <div><h3>New every run</h3><p>Fifteen floors, built fresh each time. Some are flooded, some are overgrown, and some have not seen a torch in years.</p></div>
+   <div><h3>New every run</h3><p>Eighteen floors, built fresh each time. Some are flooded, some are overgrown, and some have not seen a torch in years.</p></div>
    <div><h3>Be quiet</h3><p>Monsters notice noise and light. Sneak up on a sleeper and you get the first hit. It may be the only one.</p></div>
    <div><h3>Use the room</h3><p>Shut a door on a pack of hounds. Light a pool of pitch and let them walk through it.</p></div>
    <div><h3>Don't stay long</h3><p>Linger on a floor and the torches go out. Then something comes looking.</p></div>
@@ -278,10 +279,11 @@ body.carry #night{display:block}
    <figure><img loading="lazy" src="img/shot_altar.webp" alt="The altar of the Anvil, with its likes, dislikes and powers"><figcaption>The Anvil's altar. Every like and dislike is on the stone before you swear.</figcaption></figure>
   </div>
   <div class="turn"><button class="key" id="sprev" aria-label="Previous screenshot">&larr;</button><button class="key" id="snext" aria-label="Next screenshot">&rarr;</button></div>
-  <div class="three">
+  <div class="three modes">
    <div><h3>Weekly</h3><p>One dungeon for everyone, all week. Same floors, same loot, so there is nothing to blame.</p></div>
    <div><h3>Daily</h3><p>One dungeon a day with one rule bent. Some days that helps.</p></div>
    <div><h3>Multiplayer</h3><p>Host a lobby and go down at the same time. Everyone gets their own copy of the dungeon and sees the others as ghosts.</p></div>
+   <div><h3>Vows</h3><p>Win once and eight harder rules open up. Take one for a better score. Take all eight if something is wrong with you.</p></div>
   </div>
  </div>
 </section>
